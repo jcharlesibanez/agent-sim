@@ -1,0 +1,53 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --border: #262b36;
+  --text: #e6e8ee;
+  --muted: #8a92a6;
+  --accent: #6ea8fe;
+  --ok: #4cc38a;
+  --err: #ff6b6b;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 14px; margin: 0; flex: 1; }
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+.topbar { display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.grid { flex: 1; display: grid; grid-template-columns: minmax(420px, 1fr) 1.2fr; gap: 12px; padding: 12px; overflow: auto; }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel-head { display: flex; align-items: center; gap: 8px; }
+
+label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+textarea, select, button { font: inherit; color: var(--text); background: #0f1218; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+textarea { resize: vertical; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); color: #0b0d12; border-color: var(--accent); font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.mono { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
+.small { font-size: 12px; }
+.muted { color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+.vram { display: flex; align-items: center; gap: 10px; }
+.vram-bar { flex: 1; height: 8px; background: #0f1218; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.vram-bar > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.output { flex: 1; min-height: 140px; background: #0f1218; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: ui-monospace, Menlo, monospace; }
+.error { color: var(--err); font-size: 12px; max-height: 200px; overflow: auto; }
