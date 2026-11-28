@@ -1,6 +1,7 @@
 // Typed wrappers around the Rust commands in src-tauri/src/lib.rs.
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { mockApi } from "./mock";
 
 export interface ModelInfo {
   id: string;
@@ -41,7 +42,7 @@ export interface ChatRequest {
   json_schema: unknown | null;
 }
 
-export const api = {
+const tauriApi = {
   getSettings: () => invoke<Settings>("get_settings"),
   setModelsDir: (dir: string) => invoke<void>("set_models_dir", { dir }),
   listModels: (ctx?: number) => invoke<ModelInfo[]>("list_models", { ctx }),
@@ -63,5 +64,10 @@ export const api = {
     }
   },
 };
+
+/** True inside the Tauri shell; false in a plain browser (uses the mock backend). */
+export const isTauri = "__TAURI_INTERNALS__" in window;
+
+export const api: typeof tauriApi = isTauri ? tauriApi : mockApi;
 
 export const fmtGB = (b: number) => `${(b / 1e9).toFixed(2)} GB`;
